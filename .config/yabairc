@@ -62,6 +62,8 @@ yabai -m rule --add app="^Disk ?Cleaner$" manage=off
 # notifications never tile: iPhone call banners (Continuity), notification popups
 yabai -m rule --add app="^(Phone|FaceTime|Notification ?Center|UserNotificationCenter|callservicesd)$" manage=off
 yabai -m rule --add subrole="^AX(Notification|SystemDialog)$" manage=off
+# rules only hit new windows; also float ones already open when yabai (re)starts
+yabai -m rule --apply
 
 borders active_color=0xffff8f40 inactive_color=0xff414550 width=5.0 &
 
