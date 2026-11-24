@@ -58,7 +58,6 @@ yabai -m rule --add app="^Simulator$" manage=off
 yabai -m rule --add app="^qemu-system-aarch64$" manage=off
 yabai -m rule --add app="^android-emulator$" manage=off
 yabai -m rule --add app="^Device Hub$" manage=off
-yabai -m rule --add app="^Disk ?Cleaner$" manage=off
 # notifications never tile: iPhone call banners (Continuity), notification popups
 yabai -m rule --add app="^(Phone|FaceTime|Notification ?Center|UserNotificationCenter|callservicesd)$" manage=off
 yabai -m rule --add subrole="^AX(Notification|SystemDialog)$" manage=off

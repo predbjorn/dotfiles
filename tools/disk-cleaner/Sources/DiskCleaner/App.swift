@@ -2,13 +2,14 @@ import AppKit
 import SwiftUI
 
 enum Pane: String, CaseIterable, Identifiable, Hashable {
-    case overview, cleanup, devices, map, simq
+    case overview, cleanup, devices, worktrees, map, simq
     var id: Self { self }
     var title: String {
         switch self {
         case .overview: "Disk Overview"
         case .cleanup: "Cleanup"
         case .devices: "Devices & Caches"
+        case .worktrees: "Worktrees"
         case .map: "Disk Map"
         case .simq: "simq"
         }
@@ -18,6 +19,7 @@ enum Pane: String, CaseIterable, Identifiable, Hashable {
         case .overview: "internaldrive"
         case .cleanup: "sparkles"
         case .devices: "iphone.gen3"
+        case .worktrees: "arrow.triangle.branch"
         case .map: "chart.pie"
         case .simq: "iphone.and.arrow.forward"
         }
@@ -41,6 +43,7 @@ struct DiskCleanerApp: App {
     @StateObject private var devices = DevicesModel()
     @StateObject private var diskMap = DiskMapModel()
     @StateObject private var simq = SimqModel()
+    @StateObject private var worktrees = WorktreesModel()
 
     var body: some Scene {
         Window("Disk Cleaner", id: "main") {
@@ -50,6 +53,7 @@ struct DiskCleanerApp: App {
                 .environmentObject(devices)
                 .environmentObject(diskMap)
                 .environmentObject(simq)
+                .environmentObject(worktrees)
                 .frame(minWidth: 860, minHeight: 560)
                 .onAppear {
                     // Sizes on the overview go stale after a sweep or a delete.
@@ -96,6 +100,7 @@ struct ContentView: View {
             case .overview: OverviewView(pane: $pane)
             case .cleanup: CleanupView()
             case .devices: DevicesView()
+            case .worktrees: WorktreesView()
             case .map: DiskMapView()
             case .simq: SimqView()
             }

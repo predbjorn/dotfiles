@@ -27,13 +27,17 @@ browser instead.
   there; the header's **Delete N idle** removes only the rest. Gradle has
   **Delete N unused** (versions nothing pins), and stopped simulators get
   **Clear caches** (their `Library/Caches` + `tmp`; apps and data stay).
+- **Worktrees** — every git repo under `~/Hacking` plus `~/.dotfiles`: how many
+  worktrees each has and their total size (main checkout measured without its
+  nested `.claude/worktrees`/`.worktrees`), expandable per repo, and the 10
+  largest worktrees. `In use` = a process has its working directory there.
 - **Disk Map** — the [spaceburst](https://github.com/cfmatre/spaceburst) sunburst
   of the whole Data volume, shown in a web view. Rescan from the toolbar (live
   progress), or right-click a wedge to reveal it in Finder, copy its path or
   rescan just that folder. Expects the repo at `~/Hacking/projects/spaceburst`
   (override with `SPACEBURST`).
 
-`open diskcleaner://<pane>` (`overview`, `cleanup`, `devices`, `map`) switches
+`open diskcleaner://<pane>` (`overview`, `cleanup`, `devices`, `worktrees`, `map`, `simq`) switches
 pane, also when the app is already running.
 
 The scan runs as Disk Cleaner, so for a complete map give the app Full Disk
