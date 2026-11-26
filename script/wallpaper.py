@@ -763,7 +763,7 @@ def _scene(set_key, width, height, crops):
     return info
 
 
-SCENE_VERSION = 4  # bump when the scene analysis changes, to recompute cached scenes
+SCENE_VERSION = 5  # bump when the scene analysis changes, to recompute cached scenes
 DETECT_MODEL = "gemini-3.8-flash"  # text answer only: a fraction of a cent per set
 DETECT_PROMPT = (
     "This is a landscape illustration. Find (1) every open water surface that would show reflections or "
@@ -865,8 +865,9 @@ def _masks(set_key, crops, width, height, skyline):
                 mask[ys, xs] |= (lum[ys, xs] - cliffs > 25) & ~above[ys, xs]
         if mask.sum() > 20:
             name = f"{kind}_{width}x{height}.png"
-            Image.fromarray((uniform_filter(mask.astype(np.float32), 3) * 255).astype(np.uint8)).save(
-                cache_dir(set_key) / name)
+            # The page clips with destination-in, which reads alpha: white, with the mask as transparency.
+            alpha = Image.fromarray((uniform_filter(mask.astype(np.float32), 3) * 255).astype(np.uint8))
+            Image.merge("LA", (Image.new("L", alpha.size, 255), alpha)).save(cache_dir(set_key) / name)
             ys, xs = np.nonzero(mask)
             out[kind] = {"mask": name, "box": [round(float(ys.min()) / h, 3), round(float(xs.min()) / w, 3),
                                                round(float(ys.max() + 1) / h, 3), round(float(xs.max() + 1) / w, 3)]}
